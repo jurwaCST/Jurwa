@@ -2,7 +2,7 @@
 
 Facilitator: Gayley Choden (Scrum Master). Whole team, 30 minutes, after the final demo.
 
-**Status: the session is not held yet.** Section 2 lists the lessons the team already wrote down in the retrospectives and saw again in Sprints 3 and 4, as the starting point. Section 3 is filled in during the session; nothing in it is written in advance.
+**Status: the session is not held yet.** Section 2 lists the lessons the team already wrote down in the retrospectives and saw again in Sprints 3 and 4 and the rehearsal, as the starting point. Sections 3 and 4 are filled in by the members and during the session; nothing in them is written in advance. The issue log behind these lessons is [`issue-log.md`](issue-log.md).
 
 ## 1. Agenda
 
@@ -26,8 +26,21 @@ Facilitator: Gayley Choden (Scrum Master). Whole team, 30 minutes, after the fin
 | L10 | **Plan what fills a page, not only its route.** The notifications page and its gateway route were planned, but nothing created a notification, so the inbox would have been empty in the demo. It was found while building the page and became its own card (SCRUM-155) | Sprint 4 | SCRUM-147 review; `docs/pm/evm/week4.md` section 3 |
 | L11 | **Build test data from the real answer.** The report page passed its tests but was blank against the real gateway: the test data wrapped the report in an object, the gateway does not. Writing test data from a `curl` of the real route would have caught it | Sprint 4 | SCRUM-143 commits (report page no longer blank) |
 | L12 | **Look at every page as every role, on a phone.** Signing in as each demo account showed that staff, admin and the President saw the student's "Where your report goes" on Home (SCRUM-156), and screenshots from another member showed the timeline's status words in capitals (SCRUM-157) | Sprint 4 | `docs/evidence/gayley/sprint4/scrum-156-*.png`; SCRUM-152 screenshots |
+| L13 | **Rehearse against the clock, with the setup it needs.** The rehearsal found what no test could: the escalation needs the one-hour SLA window to pass, so its report must be sent at least 65 minutes early; live runs of the quality tools were too slow; live Grafana did not load. Each now has a fallback written in the demo script | Rehearsal, 21 Nov | `docs/pm/demo-script.md` rehearsal log |
+| L14 | **A requirement change late in the project needs its own planning.** Routing by position (SCRUM-158) and six more cards were done on the day of the rehearsal, after Sprint 4 had closed. Writing the change into `requirements.md` first and building it test-first kept it safe, but it is outside the EVM and was not planned in a sprint | 21 Nov | `docs/pm/requirements.md` section 2; closure report section 2 |
 
-## 3. Session notes
+## 3. Member retros (final)
+
+Each member writes their own three lines after the rehearsal; nothing here is written for them.
+
+| Member | Went well | Went badly | One lesson |
+|---|---|---|---|
+| Sonam Zangmo | | | |
+| Sonam Choki | | | |
+| Nyendrak Yoezer Zangmo | | | |
+| Gayley Choden | | | |
+
+## 4. Session notes
 
 | | |
 |---|---|

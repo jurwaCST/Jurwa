@@ -1,6 +1,6 @@
 # Archive handover (SCRUM-85)
 
-Owner: Gayley Choden. For whoever picks up Jurwa after Sprint 4.
+Owner: Gayley Choden. For whoever picks up Jurwa after Sprint 4. Updated 26 November 2026.
 
 ## Where everything is
 
@@ -9,7 +9,7 @@ Owner: Gayley Choden. For whoever picks up Jurwa after Sprint 4.
 | Source code | https://github.com/jurwaCST/Jurwa |
 | Final version | Git tag `v1.0.0` and the GitHub Release made from it (the source zip is attached automatically). **Waiting for** the tag, made after the last merge |
 | Jira project | https://jurwa-cst.atlassian.net, project SCRUM. CSV export: **Waiting for** the export, kept in the team's shared drive, not in Git |
-| Demo video | Team Drive, folder Final_Project_Group6 > "Demo rehearsal recording": https://drive.google.com/drive/folders/1orsT4XKETlzrTWPo3OBTCUdQNrLUFF3H (shared with the team; Sonam Choki uploads the recording after the rehearsal, SCRUM-149). **Waiting for** the recording |
+| Demo video | Rehearsal of 21 November, screen recording with voice-over (SCRUM-149): Team Drive, Final_Project_Group6 > [Demo rehearsal recording](https://drive.google.com/drive/folders/1Ik78Q2HMvP5tD6eA-YjEFnx4srbCllLm?usp=drive_link). Team folder: https://drive.google.com/drive/folders/1orsT4XKETlzrTWPo3OBTCUdQNrLUFF3H. The rehearsal log is in `docs/pm/demo-script.md` |
 | Project documents | `docs/pm/` (charter, requirements, schedule and EVM, risks, issues, quality plan, demo script, this closure), `docs/sprint-reviews/`, `docs/testing/`, `docs/design/`, `docs/ops/` |
 | Evidence | `docs/evidence/<member>/` |
 
@@ -17,16 +17,22 @@ Owner: Gayley Choden. For whoever picks up Jurwa after Sprint 4.
 
 The identity service creates one demo account per role when started with `SEED_DEMO_USERS=true` (SCRUM-126). All share the password given in `SEED_DEMO_PASSWORD`, which is never in Git (it is in `dev/.env` locally and the Secret `jurwa-secrets` in Kubernetes).
 
-| Email | Role |
-|---|---|
-| `admin.demo@jurwa.example` | System Administrator |
-| `dsa.demo@jurwa.example` | Category Head (Hostel) |
-| `daa.demo@jurwa.example` | Category Head (Academic Block) |
-| `sso.demo@jurwa.example` | Category Head (Others) |
-| `staff.demo@jurwa.example` | Staff |
-| `president.demo@jurwa.example` | College President |
+Since SCRUM-159 the accounts use the CST email format (the list is `services/identity/application/seed.go`). They are not real people, and Jurwa sends no email, so these addresses never receive mail.
 
-Students sign up on the web app's `/register` page (or `POST /auth/register`) and always get the Student role. With everything in memory (no `DATABASE_URL`), accounts and reports are lost on a restart.
+| Email | Role | Receives |
+|---|---|---|
+| `admin.cst@rub.edu.bt` | System Administrator | |
+| `president.cst@rub.edu.bt` | College President | Read-only dashboard |
+| `sso.cst@rub.edu.bt` | Category Head | Hostel and Others reports (SCRUM-158) |
+| `dsa.cst@rub.edu.bt` | Category Head | Escalated Hostel and Others reports |
+| `daa.cst@rub.edu.bt` | Category Head | Escalated Academic Block reports |
+| `hod.arch.cst@rub.edu.bt`, `hod.civil.cst@rub.edu.bt`, `hod.ct.cst@rub.edu.bt`, `hod.eee.cst@rub.edu.bt`, `hod.mech.cst@rub.edu.bt`, `hod.sh.cst@rub.edu.bt` | Staff (HoDs) | Academic Block reports of their department |
+| `ha.cst@rub.edu.bt` to `rkb.cst@rub.edu.bt` (HA, HB, HC, HD, HE, HF, NK, RKA, RKB) | Staff (Block Councillors) | Reports the SSO reassigns to them |
+| `games.cst@rub.edu.bt`, `mess.cst@rub.edu.bt`, `electrical.cst@rub.edu.bt` | Staff (councillors) | Reports the SSO reassigns to them |
+| `staff.cst@rub.edu.bt` | Staff | |
+| `02240300.cst@rub.edu.bt` | Student (demo, not a real student) | |
+
+Other students sign up on the web app's `/register` page (or `POST /auth/register`) and always get the Student role. With everything in memory (no `DATABASE_URL`), accounts and reports are lost on a restart.
 
 ## Start the whole system from scratch
 
