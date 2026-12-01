@@ -73,15 +73,14 @@ function stubGet(overrides: Record<string, unknown> = {}) {
     if (path === '/me/assigned-reports') return assigned
     if (path === '/positions') return positions
     let m = path.match(/^\/reports\/(r\d)$/)
+    // GET /reports/{id} sends the report itself, not { report } (checked on the cluster, 1 Dec).
     if (m) {
       return {
-        report: {
-          id: m[1],
-          category: 'HOSTEL',
-          location: { building: 'Hostel A', wing: 'Wing 1', area: 'Bathroom 1' },
-          description: 'The tap has been leaking since Monday.',
-          createdAt: '2026-11-08T08:00:00Z',
-        },
+        id: m[1],
+        category: 'HOSTEL',
+        location: { building: 'Hostel A', wing: 'Wing 1', area: 'Bathroom 1' },
+        description: 'The tap has been leaking since Monday.',
+        createdAt: '2026-11-08T08:00:00Z',
       }
     }
     m = path.match(/^\/reports\/(r\d)\/status$/)
@@ -495,7 +494,11 @@ describe('SCRUM-164 the reassign note and the stars', () => {
 describe('SCRUM-161 duplicate reports', () => {
   const place = { building: 'Hostel A', wing: 'Wing 1', area: 'Bathroom 1' }
   const report = (id: string, description: string, createdAt: string) => ({
-    report: { id, category: 'HOSTEL', location: place, description, createdAt },
+    id,
+    category: 'HOSTEL',
+    location: place,
+    description,
+    createdAt,
   })
 
   beforeEach(() => {
