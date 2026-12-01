@@ -1,0 +1,11 @@
+Web unit tests on main after SCRUM-158 to 164, run 01 December 2026: npx vitest run
+
+
+ RUN  v5.1.0 C:/Users/Acer/Desktop/Jurwa/web
+
+
+ Test Files  15 passed (15)
+      Tests  215 passed (215)
+   Start at  11:04:17
+   Duration  17.68s (environment 54%, tests 20%, setup 17%, import 7%, transform 2%, worker 1%)
+
