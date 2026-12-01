@@ -82,7 +82,7 @@ Ids are used in the traceability matrix (section 4). Each row is a real test in 
 | S-05 | Reporter id | missing, not a UUID, UUID | UUID only | `TestReporterClasses` |
 | S-06 | Photo size boundaries (each run for JPG and PNG) | 0 bytes, 1 byte, the signature only, 5 MB - 1, exactly 5 MB, 5 MB + 1 | from the signature up to exactly 5 MB valid; empty, 1 byte and over 5 MB invalid | `TestPhotoSizeBoundaries` |
 | S-07 | Photo type classes | JPG, PNG, ` IMAGE/PNG `, GIF, PDF, no type, a PNG sent as JPG, a PDF sent as PNG | JPG and PNG only, and the bytes must match the type | `TestPhotoTypeClasses` |
-| S-08 | Routing for every category and location | all categories and locations | Hostel to DSA, Academic Block to DAA, Others to SSO | `TestRoutingEveryCategoryAndLocation`, `TestRoutingUnspecifiedCategory` |
+| S-08 | Routing for every category and location | all categories and locations | Since SCRUM-158: Hostel and Others to the SSO, each Academic Block department to its HoD (DAA when no department); before SCRUM-158: Hostel to DSA, Academic Block to DAA, Others to SSO | `TestRoutingEveryCategoryAndLocation`, `TestRoutingUnspecifiedCategory` |
 | S-09 | The description never changes routing | same report, different descriptions | same Category Head | `TestDescriptionNeverChangesRouting` |
 | S-10 | Every status pair, by a person | all from-to pairs | only OPEN, ASSIGNED, IN_PROGRESS, RESOLVED in order; no skipping or going back | `TestTransitionTableByUser` |
 | S-11 | Every status pair, by the system | all from-to pairs | the system alone sets ESCALATED; compensation only back to the previous status | `TestTransitionTableBySystem`, `TestCompensationOnlyToPrevious` |
@@ -182,7 +182,7 @@ Student pages, added in Sprint 4 (`web/cypress/e2e/student-pages.cy.ts`, SCRUM-1
 | FR-09 notified on a status change | U-13 (unit only) |
 | FR-10 rate the resolution | U-14 (unit only) |
 | FR-11 route by category and location only | S-09, U-08 |
-| FR-12 Hostel to DSA, Academic Block to DAA, Others to SSO | S-08, I-01 (routing-rules) |
+| FR-12 routing by position (SCRUM-158: Hostel and Others to the SSO, Academic Block to the department HoD) | S-08, I-01 (routing-rules) |
 | FR-13 SLA window per category | U-09, P-02, P-08, P-09 |
 | FR-14 SLA timer starts and stops | P-01, P-03, P-07 |
 | FR-15 scheduled function escalates | U-18, P-04, SG-01, SG-04 |
@@ -314,14 +314,14 @@ Defects found in Sprints 2 and 3.
 | D-12 | A new report was not in report-history, so its timeline answered 404 | End-to-end check with curl | Sonam Choki: report-history reads the events | SCRUM-130 |
 | D-13 | Stopping the end-to-end stack by killing bash left the services running and holding ports | Ports taken on the next run | Gayley: documented, Ctrl+C stops all | SCRUM-108 |
 | D-14 | The first location-taxonomy slice was not test-first | Review | Sonam Choki: reverted and redone | issue I9 |
-| D-15 | The photo error message on the report form has no `role="alert"`, so a screen reader does not read it out (the other form errors are read) | Code check during the accessibility tests (axe-core does not flag it) | Open, Nyendrak | SCRUM-35, SCRUM-110 |
+| D-15 | The photo error message on the report form has no `role="alert"`, so a screen reader does not read it out (the other form errors are read) | Code check during the accessibility tests (axe-core does not flag it) | Fixed, Nyendrak: the photo error has `role="alert"`, tests first (SCRUM-152, commit a4f2213, 18 Nov) | SCRUM-35, SCRUM-110, SCRUM-152 |
 | D-16 | On the new design, the home tile link was named "Report an issue" but also showed its hint, so its name did not contain all its visible text (axe `label-content-name-mismatch`, serious; voice-control users say what they see) | The accessibility test re-run on the new design | Gayley: only the title is the link, the hint is its description | SCRUM-110 |
 
 ## 7. Known gaps and risks
 
 | Gap | Effect | Plan |
 |---|---|---|
-| No screen reader pass, and Lighthouse only on `/login` | A problem axe-core cannot see (D-15) could be missed | NVDA pass and Lighthouse on the signed-in pages, Sprint 4 |
+| No screen reader pass, and Lighthouse only on `/login` | A problem axe-core cannot see (like D-15, since fixed) could be missed | NVDA pass and Lighthouse on the signed-in pages, Sprint 4 |
 | PWA manifest and service worker (closed) | SCRUM-98 was merged in Sprint 4 and checked (section 5.7) | Done |
 | The Cypress story covers the form, routing to Assigned, My reports, the timeline, notifications and feedback (E-09 to E-11), but not a Category Head changing the status in the same test | The status change is tested in the API and the unit tests, not in one browser test | Future work |
 | BDD scenarios are not executed | They document behaviour; the unit tests check it | godog step definitions, future work |

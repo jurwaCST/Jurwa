@@ -4,6 +4,8 @@ Card: SCRUM-74. Owner: Sonam Zangmo.
 
 The React PWA calls only the api-gateway over HTTP (port 8080, JSON). The gateway checks the JWT, applies rate limits, then calls the owning service over gRPC. The gateway has no business logic and no business RPCs of its own.
 
+**Built vs designed (checked 1 December 2026):** 27 routes are built in `services/api-gateway/adapters/in/http/router.go`. Seven routes below are marked "designed, not built": `GET /reports/{reportId}/assignments`, `GET /reports/{reportId}/audit`, `GET /departments` and the four `/admin` routes. Without the admin routes, routing rules and SLA windows are set with grpcurl (see `docs/pm/demo-script.md`). They are future work.
+
 ## Rules
 
 1. Every route except `GET /health`, `POST /auth/register` and `POST /auth/login` needs `Authorization: Bearer <JWT>`. The gateway calls identity `ValidateToken`, then authorization `CheckPermission` for the user's role.
@@ -33,19 +35,19 @@ The React PWA calls only the api-gateway over HTTP (port 8080, JSON). The gatewa
 | `GET /reports/{reportId}/status` | status-lifecycle | GetStatus | Student (own), Category Head, Staff, System Administrator |
 | `POST /reports/{reportId}/status` | status-lifecycle | ChangeStatus | Category Head, Staff (assignee) |
 | `POST /reports/{reportId}/reassign` | reassignment | ReassignReport | Category Head, Staff (assignee) |
-| `GET /reports/{reportId}/assignments` | reassignment | ListReassignments | Category Head, Staff, System Administrator |
+| `GET /reports/{reportId}/assignments` | reassignment | ListReassignments | Category Head, Staff, System Administrator (**designed, not built**) |
 | `POST /reports/{reportId}/notes` | internal-notes | AddNote | Category Head, Staff |
 | `GET /reports/{reportId}/notes` | internal-notes | ListNotes | Category Head, Staff, System Administrator |
 | `POST /reports/{reportId}/feedback` | feedback | SubmitFeedback | Student (own report, checked by the gateway; after RESOLVED). Not retried after a timeout |
 | `GET /reports/{reportId}/feedback` | feedback | GetFeedback | Student (own), Category Head, System Administrator |
-| `GET /reports/{reportId}/audit` | audit-log | ListByReport | System Administrator |
+| `GET /reports/{reportId}/audit` | audit-log | ListByReport | System Administrator (**designed, not built**) |
 | `GET /me/notifications` | notification | ListNotifications | any signed-in user |
-| `GET /departments` | department-directory | ListDepartments | Category Head, System Administrator |
+| `GET /departments` | department-directory | ListDepartments | Category Head, System Administrator (**designed, not built**) |
 | `GET /positions` | department-directory | ListPositions (held only) | Category Head, Staff (the reassign picker) |
-| `GET /admin/routing-rules` | routing-rules | ListRules | System Administrator |
-| `PUT /admin/routing-rules` | routing-rules | UpsertRule | System Administrator |
-| `GET /admin/sla-policies/{category}` | sla-policy | GetPolicy | System Administrator |
-| `PUT /admin/sla-policies/{category}` | sla-policy | UpsertPolicy | System Administrator |
+| `GET /admin/routing-rules` | routing-rules | ListRules | System Administrator (**designed, not built**) |
+| `PUT /admin/routing-rules` | routing-rules | UpsertRule | System Administrator (**designed, not built**) |
+| `GET /admin/sla-policies/{category}` | sla-policy | GetPolicy | System Administrator (**designed, not built**) |
+| `PUT /admin/sla-policies/{category}` | sla-policy | UpsertPolicy | System Administrator (**designed, not built**) |
 | `GET /dashboard/summary` | analytics | GetSummary | System Administrator, College President |
 | `GET /dashboard/categories` | analytics | GetCategoryBreakdown | System Administrator, College President |
 | `GET /dashboard/ratings` | feedback | GetRatingSummary: count and average rating (SCRUM-164) | System Administrator, College President |

@@ -24,6 +24,8 @@ It keeps no data of its own. On Knative it scales to zero between runs, and a Pi
    | Others | SSO |
 
    The user holding the position comes from department-directory `GetStaff`.
+
+   This is the proposal's mapping. Since SCRUM-158 routing sends Hostel and Others to the SSO and Academic Block reports to the department HoD, with the DSA and DAA receiving only escalated reports. The digest still uses the old mapping, and it has no Knative Service or PingSource in `deploy/`, so it does not run on a schedule. Both are future work.
 3. Send one notification (`IN_APP`, `event_type` `digest.daily`) with notification `SendNotification`, for example:
 
    > Daily digest: Hostel

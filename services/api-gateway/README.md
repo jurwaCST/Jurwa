@@ -6,7 +6,7 @@ The single entry point for the React PWA. It serves **HTTP JSON on port 8080**, 
 
 For every request it:
 
-1. **Rate limits**: at most 20 requests a second per client IP (in-memory token bucket, `RATE_LIMIT_PER_SECOND`). The 21st gets `429` with `Retry-After: 1`. Redis counters replace this in Sprint 3 so several gateway pods share one limit.
+1. **Rate limits**: at most 20 requests a second per client IP (in-memory token bucket, `RATE_LIMIT_PER_SECOND`). The 21st gets `429` with `Retry-After: 1`. Redis counters, so several gateway pods share one limit, were planned for Sprint 3 but not built: the gateway runs as one pod and the limit stays in memory (checked 1 December 2026). The manifest's `REDIS_URL` is not read by the gateway yet.
 2. **Checks the JWT** on every route except `/health`, `/auth/register` and `/auth/login`: `Authorization: Bearer <token>` is sent to identity `ValidateToken`. A missing or invalid token is `401`.
 3. **Checks the role** for the route's action with authorization `CheckPermission` (Gayley's service, `AUTHORIZATION_ADDR`). A denial is `403`. If authorization cannot be reached the request is refused with `503`, never let through. A student may read only their own report (checked in the gateway, which has the report).
    For internal-notes, whose messages have no role field, the gateway sends the allowed role as the gRPC metadata `x-user-role` (for example `STAFF`), and `author_id` from the JWT. The body of `POST .../notes` is `{"body": "..."}`; the report id comes from the path.

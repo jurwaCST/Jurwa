@@ -56,7 +56,7 @@ Routing rules, SLA policy and the status flow are written test-first: write a fa
 
 | Area | Services | Owner |
 |---|---|---|
-| Routing (Hostel to DSA, Academic Block to DAA, Others to SSO; category and location only, never the description) | routing-rules, routing-engine | Sonam Zangmo |
+| Routing (since SCRUM-158: Hostel and Others to the SSO, Academic Block to the department HoD, DSA and DAA on escalation; before: Hostel to DSA, Academic Block to DAA, Others to SSO; category and location only, never the description) | routing-rules, routing-engine | Sonam Zangmo |
 | SLA policy and timers | sla-policy, sla-tracking | Nyendrak |
 | Status flow (Open, Assigned, In Progress, Resolved; Escalated set automatically) | status-lifecycle | Nyendrak |
 

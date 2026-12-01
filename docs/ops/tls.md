@@ -49,6 +49,11 @@ So the phone reaches the cluster over HTTPS, but the API path did not load on th
 
 **PWA install:** browsers only install a PWA from a page with a trusted certificate (or from `http://localhost`). A self-signed certificate is not trusted, so installing from the phone over this setup is not expected to work. The Lighthouse PWA check (Nyendrak, Gayley) runs on the laptop against `http://localhost`, which Chrome treats as secure.
 
+## Update, 1 December 2026
+
+- Since SCRUM-139 the web app is served by the cluster on `/` with the API on `/api`, behind the same certificate. In the demo rehearsal on 21 November (`docs/pm/demo-script.md`, section 6) a phone on the same network opened the app at `https://<laptop-ip>/`, after accepting the certificate warning, and submitted a report with a photo (step 3, 0:56). So the phone now loads the app and the API over HTTPS. The cause of the 6 November failure was not written down.
+- Installing the PWA on the phone from this self-signed address was **not checked**. The note above still applies: a browser is not expected to install a PWA from an untrusted certificate. The SCRUM-98 install check runs on the laptop.
+
 ## Troubleshooting
 
 | Problem | Fix |
