@@ -309,8 +309,9 @@ function ReportDetail({ summary, others, me, canReassign, onBack, onStatus, onTo
   // The report and its status, when the report is opened.
   useEffect(() => {
     let alive = true
-    Promise.all([api.get<{ report: Report }>(`/reports/${id}`), loadStatus()])
-      .then(([res]) => alive && setReport(res.report))
+    // GET /reports/{id} sends the report itself, not { report } (as the student page reads it).
+    Promise.all([api.get<Report>(`/reports/${id}`), loadStatus()])
+      .then(([res]) => alive && setReport(res))
       .catch((err) => alive && setLoadError(messageFor(err)))
     return () => {
       alive = false
@@ -693,8 +694,8 @@ export default function StaffView() {
       requested.current.add(rid)
       const keep = (text: string) => mounted.current && setDescriptions((d) => ({ ...d, [rid]: text }))
       api
-        .get<{ report: Report }>(`/reports/${rid}`)
-        .then((res) => keep(res.report.description ?? ''))
+        .get<Report>(`/reports/${rid}`)
+        .then((res) => keep(res.description ?? ''))
         .catch(() => keep(''))
     }
   }, [reports])

@@ -1,0 +1,14 @@
+Staff Details fix: tests first, run before the fix (1 Dec 2026)
+Stubs now send GET /reports/{id} as the gateway does: the report itself, not { report }.
+
+     × opens a report on the Details tab with its description 1026ms
+     × shows the same issue once, with how many more reported it 1005ms
+     × updates the status of every report in the card 1007ms
+     × reassigns every report in the card 1006ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/pages/StaffView.test.tsx > SCRUM-36 one report: details, history and notes > opens a report on the Details tab with its description
+ FAIL  src/pages/StaffView.test.tsx > SCRUM-161 duplicate reports > shows the same issue once, with how many more reported it
+ FAIL  src/pages/StaffView.test.tsx > SCRUM-161 duplicate reports > updates the status of every report in the card
+ FAIL  src/pages/StaffView.test.tsx > SCRUM-161 duplicate reports > reassigns every report in the card
+ Test Files  1 failed (1)
+      Tests  4 failed | 25 passed (29)
