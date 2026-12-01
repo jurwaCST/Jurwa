@@ -55,12 +55,13 @@ On the dev server (`npm run dev`) some runs failed at random with a blank page, 
 |---|---|---|---|
 | `/login` | **100** | 13 of 13 pass | `docs/evidence/gayley/sprint3/lighthouse-login.report.html` and `.json` |
 | `/login`, new design (9 Nov 2026, built app) | **100**, Performance **97** | all scored checks pass | `lighthouse-login-new-design.report.html` and `.json` |
+| `/` home page, mobile (18 Nov 2026, built app, Nyendrak, SCRUM-98) | **100**; Performance 79, Best Practices 100, SEO 92 | screenshot only, no HTML report | `docs/evidence/nyendrak/sprint4/scrum-98-5-lighthouse-mobile.png` |
 
 Target was 90 or more. Lighthouse also lists 10 checks it cannot do automatically (for example tab order and focus); the keyboard pass below covers them.
 
-Lighthouse checks one page without signing in, so only `/login` is scored. The signed-in pages are covered by axe-core (section 1). The run used the dev server (`npx vite`), not a production build.
+Lighthouse checks one page without signing in, so only `/login` and the home page are scored. The signed-in pages are covered by axe-core (section 1). The first `/login` run used the dev server (`npx vite`); the later runs used the built app.
 
-**The PWA check is not done.** Lighthouse 12 and later no longer has a PWA category, and the PWA manifest and service worker (SCRUM-98, Nyendrak) are not merged. When they are, installability is checked in Chrome DevTools, Application tab, Manifest.
+**The PWA check.** Lighthouse 12 and later no longer has a PWA category. After the PWA manifest and service worker were merged (SCRUM-98, PR #135, 18 Nov 2026), Nyendrak checked installability by hand in Chrome DevTools: the manifest, the service worker, the offline banner and the install prompt work (`docs/evidence/nyendrak/sprint4/scrum-98-*`).
 
 ## 3. Keyboard pass (report form)
 
@@ -77,18 +78,18 @@ Done by hand on 8 November 2026 in the browser, signed in as a new student, `/re
 
 ## 4. Screen reader
 
-**Not done.** No NVDA or phone screen reader pass was run in Sprint 3.
+**Not done.** No NVDA or phone screen reader pass was run, in Sprint 3 or Sprint 4. It is future work.
 
-Found in the code instead: the photo error (for example "larger than 5 MB") is a plain `<p className="error">` in `web/src/pages/ReportForm.tsx`, while the form's other errors have `role="alert"`. A screen reader reads the other errors as they appear, but not the photo error. axe-core does not flag this, because the message is still visible. Sent to the page's owner, Nyendrak (SCRUM-35): add `role="alert"` to that line.
+Found in the code instead: the photo error (for example "larger than 5 MB") is a plain `<p className="error">` in `web/src/pages/ReportForm.tsx`, while the form's other errors have `role="alert"`. A screen reader reads the other errors as they appear, but not the photo error. axe-core does not flag this, because the message is still visible. Sent to the page's owner, Nyendrak (SCRUM-35): add `role="alert"` to that line. **Fixed** in SCRUM-152 (test first `a4f2213`, fix `cc3845b`, 18 Nov 2026); defect D-15 in `test-plan.md`.
 
 ## 5. Open
 
-| Item | Owner |
+| Item | Status |
 |---|---|
-| `role="alert"` on the photo error message | Nyendrak (SCRUM-35) |
-| PWA installability check | Nyendrak (SCRUM-98), then Gayley |
-| Screen reader pass (NVDA) | Gayley, Sprint 4 |
-| Lighthouse on the signed-in pages | Gayley, Sprint 4 |
+| `role="alert"` on the photo error message | Done, SCRUM-152 (D-15) |
+| PWA installability check | Done by hand, SCRUM-98 (section 2) |
+| Screen reader pass (NVDA) | Not done; future work |
+| Lighthouse on the signed-in pages | Not done; future work |
 
 ## Run it
 

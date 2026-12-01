@@ -12,7 +12,7 @@ Owner: Sonam Choki. Behaviour-driven development (BDD) scenarios for the report 
 - **Scenario Outline** with **Examples**: the same scenario run once per table row.
 - **Background**: steps that come before every scenario.
 
-Status names and rules are the ones agreed for the project: statuses `OPEN`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `ESCALATED`; description at most 500 characters; photo JPEG or PNG, at most 5 MB; Hostel to DSA, Academic Block to DAA, Others to SSO.
+Status names and rules are the ones agreed for the project: statuses `OPEN`, `ASSIGNED`, `IN_PROGRESS`, `RESOLVED`, `ESCALATED`; description at most 500 characters; photo JPEG or PNG, at most 5 MB; routing by position (SCRUM-158): Hostel and Others to the SSO, an Academic Block report to the HoD of its department (to the DAA when no department is picked).
 
 ## Which unit tests check each scenario
 
@@ -22,8 +22,8 @@ Status names and rules are the ones agreed for the project: statuses `OPEN`, `AS
 | A report without a category is rejected | `services/report-submission/domain/report_test.go` `TestNewReportValidation` |
 | A description of 501 / exactly 500 characters | `services/report-submission/domain/report_test.go` `TestNewReportValidation` |
 | A photo over 5 MB / of exactly 5 MB | `services/photo-media/domain/photo_test.go` `TestNewPhotoSizeBoundaries` |
-| A report is routed to the Category Head of its category | `services/routing-rules/domain/rule_test.go` `TestMatchDefaultRules` |
-| A category head reassigns a report | reassignment service (Nyendrak), Sprint 2 |
+| A report is routed to the position that handles its category and place | `services/routing-rules/domain/rule_test.go` `TestMatchDefaultRules`; `tests/spec/position_routing_test.go` `TestEveryPlaceReachesSomeoneWhoCanLogIn` |
+| The SSO hands a report to a councillor | `services/reassignment/domain/assignment_test.go` `TestReassign` (the holder hands the report on, with a reason); `tests/spec/position_routing_test.go` `TestCouncillorsCanLogInUnderTheirPositionName` |
 | A report moves from Open to Resolved | `services/status-lifecycle/domain/transition_test.go` `TestCheckTransition_AllPairs`; timeline order in `services/report-history/application/service_test.go` `TestTimelineIsOldestFirstEvenWhenRecordedOutOfOrder` |
 | A resolved report cannot go back to Open; a step cannot be skipped | `services/status-lifecycle/domain/transition_test.go` `TestCheckTransition_AllPairs` and `TestReportStatus_ChangeToInvalidLeavesItUnchanged` |
 | A report whose SLA passes becomes Escalated; a resolved report is never escalated | `services/status-lifecycle/domain/transition_test.go` `TestCheckTransition_AllPairs` (system escalation); the timer is `sla-escalation-checker` (Nyendrak) |

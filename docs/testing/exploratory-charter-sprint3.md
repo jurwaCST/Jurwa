@@ -2,7 +2,7 @@
 
 Tester: Gayley Choden. Card: SCRUM-112. Method: one member explores the running app off script each sprint (quality plan section 3, "Structured charters").
 
-**Status: not run yet.** The sections below "Session" are filled in during and after the session. Nothing in them is written in advance.
+**Status: not run.** No session was held in Sprint 3 or Sprint 4 (2 December 2026); it is future work (`test-plan.md` section 7). The sections below "Session" stay empty, because nothing in them is written in advance.
 
 ## Charter
 

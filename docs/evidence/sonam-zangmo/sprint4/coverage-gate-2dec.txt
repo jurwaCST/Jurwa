@@ -1,0 +1,13 @@
+Coverage gate on main (038dc58), 2 December 2026: bash scripts/check-coverage.sh (exit 0)
+
+services/routing-rules/domain            100.0%  OK
+services/routing-rules/application       100.0%  OK
+services/routing-engine/domain           100.0%  OK
+services/routing-engine/application      100.0%  OK
+services/sla-policy/domain               100.0%  OK
+services/sla-policy/application          100.0%  OK
+services/sla-tracking/domain             100.0%  OK
+services/sla-tracking/application        98.1%   OK
+services/status-lifecycle/domain         100.0%  OK
+services/status-lifecycle/application    100.0%  OK
+10 of 10 critical packages at or above 70%

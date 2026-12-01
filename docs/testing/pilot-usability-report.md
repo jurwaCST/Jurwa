@@ -80,3 +80,5 @@ Ranked by how many participants it affected and how much it would matter for rea
 ## 6. Follow-up
 
 Each problem is sent to its owner by message; their cards are not edited by the pilot owner. If the staff view (SCRUM-36) is merged before the end of the project, task 4 can be run with 1 or 2 staff and added here as section 7.
+
+**Update, 2 December 2026:** not run. My reports (task 3) and the staff view (task 4) were merged in Sprint 4, but no second pilot session was held before the end of the project. Tasks 3 and 4 remain future work (`test-plan.md` section 7).

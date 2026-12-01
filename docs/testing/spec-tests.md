@@ -2,7 +2,7 @@
 
 Card: SCRUM-93. Owner: Sonam Zangmo. Code: `tests/spec/`. Run with `go test ./tests/spec/... -v`.
 
-The tests call the domain packages of report-submission, photo-media, routing-rules and status-lifecycle directly. The expected results are written from the requirements (`docs/pm/requirements.md`) and the agreed decisions, not copied from the code. Result of the run on 2 November 2026: **132 passed, 0 failed**. The first 110 are from SCRUM-93 (`docs/evidence/sonam-zangmo/scrum-93-tests.txt`), and the photo cases in section 1b were added after photo-media (SCRUM-28) was merged.
+The tests call the domain packages of report-submission, photo-media, routing-rules and status-lifecycle directly. The expected results are written from the requirements (`docs/pm/requirements.md`) and the agreed decisions, not copied from the code. Result of the run on 2 November 2026: **132 passed, 0 failed**. The first 110 are from SCRUM-93 (`docs/evidence/sonam-zangmo/scrum-93-tests.txt`), and the photo cases in section 1b were added after photo-media (SCRUM-28) was merged. Run again on 2 December 2026, after the routing change (SCRUM-158) added `position_routing_test.go`: **135 passed, 0 failed** (`docs/evidence/sonam-zangmo/sprint4/spec-tests-2dec.txt`).
 
 ## 1. Report form (`report_form_test.go`)
 
@@ -93,15 +93,20 @@ Technique: boundary values and equivalence classes on photo-media `NewPhoto`. 5 
 
 Every invalid case wraps `ErrInvalidPhoto`, so photo-media returns INVALID_ARGUMENT (HTTP 400 at the gateway).
 
-## 2. Routing rules (`routing_rules_test.go`)
+## 2. Routing rules (`routing_rules_test.go`, `position_routing_test.go`)
 
-Technique: all combinations (category x building) with the three default rules (decision 2).
+Technique: all combinations (category x building) with the default rules. Since SCRUM-158 (21 November 2026) reports are routed by position: Hostel and Others to the SSO, an Academic Block report to the HoD of the department the student picks, and to the DAA when no department is picked.
 
 | Test | Input | Expected | Result |
 |---|---|---|---|
-| Every category and building | 3 categories x 5 buildings (Hostel A, Hostel B, Academic Block 2, Football Ground, none) = 15 cases | HOSTEL to DSA, ACADEMIC_BLOCK to DAA, OTHERS to SSO, whatever the building | Pass (15 of 15) |
+| Every category and building | 3 categories x 5 buildings (HA, RKB, Academic Block, Campus, none) = 15 cases | HOSTEL to SSO, OTHERS to SSO, ACADEMIC_BLOCK without a department to DAA, whatever the building | Pass (15 of 15) |
 | Unspecified or unknown category | `""`, `LIBRARY`, `hostel` x 2 buildings = 6 cases | invalid category | Pass (6 of 6) |
-| Description never changes routing | each category with 4 descriptions, including "send to DAA" and "route to SSO" | same Category Head for every description of a category | Pass |
+| Description never changes routing | each category with 4 descriptions, including "send to DAA" and "route to SSO" | same position for every description of a category | Pass |
+| Every place reaches someone who can log in | every active place in the location list | Academic Block: the HoD of that department, a Staff account; Hostel and Others: the SSO, a Category Head account | Pass |
+| Escalation goes up | the SSO and each department HoD | SSO to the DSA, every HoD to the DAA; both held by a Category Head account | Pass |
+| Councillors log in under their position name | the 12 councillor positions | each has a demo account named after the position, with the Staff role | Pass |
+
+The rule for each department (for example Computing Technologies to `HOD_CT`) is checked one by one in `services/routing-rules/domain/rule_test.go` `TestMatchDefaultRules`.
 
 ## 3. Status transitions (`state_transition_test.go`)
 

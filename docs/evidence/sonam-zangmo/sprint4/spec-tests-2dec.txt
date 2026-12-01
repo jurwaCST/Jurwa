@@ -1,0 +1,22 @@
+Spec tests on main (038dc58), 2 December 2026: go test ./tests/spec/... -v
+PASS lines (tests and subtests): 135, FAIL lines: 0
+
+--- PASS: TestPhotoSizeBoundaries (0.01s)
+--- PASS: TestPhotoTypeClasses (0.00s)
+--- PASS: TestEveryPlaceReachesSomeoneWhoCanLogIn (0.01s)
+--- PASS: TestEscalationGoesUpToTheDSAOrTheDAA (0.00s)
+--- PASS: TestCouncillorsCanLogInUnderTheirPositionName (0.00s)
+--- PASS: TestDescriptionBoundaries (0.00s)
+--- PASS: TestCategoryClasses (0.00s)
+--- PASS: TestLocationClasses (0.00s)
+--- PASS: TestPhotoClasses (0.00s)
+--- PASS: TestReporterClasses (0.00s)
+--- PASS: TestRoutingEveryCategoryAndLocation (0.00s)
+--- PASS: TestRoutingUnspecifiedCategory (0.00s)
+--- PASS: TestDescriptionNeverChangesRouting (0.00s)
+--- PASS: TestTransitionTableByUser (0.00s)
+--- PASS: TestTransitionTableBySystem (0.00s)
+--- PASS: TestCompensationOnlyToPrevious (0.00s)
+--- PASS: TestInvalidStatusValues (0.00s)
+--- PASS: TestFullLifecyclePath (0.00s)
+ok  	github.com/jurwaCST/Jurwa/tests/spec	(cached)

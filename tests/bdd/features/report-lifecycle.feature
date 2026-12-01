@@ -35,22 +35,23 @@ Feature: Report lifecycle
       Then the photo is stored
       And the student gets a photo id
 
-  Rule: A report is routed by its category only
+  Rule: A report is routed by its category and place, never by its description
 
-    Scenario Outline: A report is routed to the Category Head of its category
-      When the student submits a report with category "<category>"
-      Then the report is routed to "<category head>"
+    Scenario Outline: A report is routed to the position that handles its category and place
+      When the student submits a report with category "<category>" in "<building>"
+      Then the report is routed to "<position>"
 
       Examples:
-        | category       | category head |
-        | HOSTEL         | DSA           |
-        | ACADEMIC_BLOCK | DAA           |
-        | OTHERS         | SSO           |
+        | category       | building               | position |
+        | HOSTEL         | HA                     | SSO      |
+        | OTHERS         | Campus                 | SSO      |
+        | ACADEMIC_BLOCK | Computing Technologies | HOD_CT   |
+        | ACADEMIC_BLOCK | Academic Block         | DAA      |
 
-    Scenario: A category head reassigns a report
-      Given a report with category "ACADEMIC_BLOCK" is routed to "DAA"
-      When the DAA reassigns the report to the HoD of the Department of IT
-      Then the report is assigned to the HoD of the Department of IT
+    Scenario: The SSO hands a report to a councillor
+      Given a report with category "HOSTEL" is routed to "SSO"
+      When the SSO reassigns the report to a Block Councillor
+      Then the report is assigned to that Block Councillor
       And the reassignment appears in the report timeline
 
   Rule: The status only moves forward, one step at a time

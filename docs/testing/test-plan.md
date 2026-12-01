@@ -1,6 +1,6 @@
 # Test plan and test cases (SCRUM-112)
 
-Owner: Gayley Choden (Scrum Master). Version 1.2, 20 November 2026, end of Sprint 4 (1.1 adds the accessibility results; 1.2 adds the Sprint 4 student pages: 26 Cypress tests, 15 axe-core page states and 173 web unit tests). Module: SWE302.
+Owner: Gayley Choden (Scrum Master). Version 1.3, 2 December 2026 (1.1 adds the accessibility results; 1.2 adds the Sprint 4 student pages: 26 Cypress tests, 15 axe-core page states and 173 web unit tests; 1.3 recounts the tests after SCRUM-158 to 164 and PR #149, adds D-17 and D-18, and lists what was not run). Module: SWE302.
 
 Every number here comes from a file in `docs/evidence/`. Where a test was not run, this plan says so. The quality objectives and rules behind it are in `docs/pm/quality-plan.md`; the requirement ids are in `docs/pm/requirements.md`.
 
@@ -15,7 +15,7 @@ Every number here comes from a file in `docs/evidence/`. Where a test was not ru
 | # | Objective | Result in Sprint 3 |
 |---|---|---|
 | Q1 | Reports reach the correct Category Head | Met: every category and location routes correctly (`tests/spec`, S-08) |
-| Q2 | At least 70% coverage on routing, SLA and status-flow packages | Met: 10 of 10 critical packages at 98.2% or more (section 5.1) |
+| Q2 | At least 70% coverage on routing, SLA and status-flow packages | Met: 10 of 10 critical packages at 98.1% or more (section 5.1) |
 | Q3 | No report is silently forgotten | Met for the domain: every status pair tested (S-10), 9 gopter properties hold (P-01 to P-09), Saga tests pass (SG-01 to SG-05). The full flow in the browser is not yet tested (section 7) |
 | Q4 | A student submits a report with a photo in under two minutes | Not measured here: pilot usability sessions (Sonam Choki) |
 | Q5 | The PWA is accessible | Met: 0 axe-core violations on 15 page states, including the real staff, admin and President pages and, since Sprint 4, My reports, a report with its timeline and Notifications; Lighthouse 100 on `/login`; keyboard pass on the report form (A-01 to A-03). There is no screen reader pass yet (section 7) |
@@ -46,7 +46,7 @@ Every number here comes from a file in `docs/evidence/`. Where a test was not ru
 
 Ids are used in the traceability matrix (section 4). Each row is a real test in the repo.
 
-### 3.1 Unit (selected; 677 unit test functions in total, section 5.2)
+### 3.1 Unit (selected; 810 unit test functions in total, section 5.2)
 
 | Id | What it checks | Input | Expected | Where |
 |---|---|---|---|---|
@@ -124,7 +124,7 @@ Ids are used in the traceability matrix (section 4). Each row is a real test in 
 | Id | What it checks | Input | Expected | Where |
 |---|---|---|---|---|
 | A-01 | WCAG 2.1 A and AA rules on every page | 15 page states: sign-in (and its error), home, 404, the student's home, report form (empty, category chosen, errors) and 403, My reports, a report with its timeline, Notifications (Sprint 4), the Category Head, admin and President pages | 0 axe-core violations | `web/cypress/e2e/a11y.cy.ts` |
-| A-02 | Lighthouse accessibility score | `/login` | 90 or more | `lighthouse-login.report.html` |
+| A-02 | Lighthouse accessibility score | `/login`; the home page `/` on mobile (Sprint 4) | 90 or more | `lighthouse-login.report.html`, `docs/evidence/nyendrak/sprint4/scrum-98-5-lighthouse-mobile.png` |
 | A-03 | The report form without a mouse | Tab, arrow keys, Enter | every field reached in order, focus visible, errors shown, report sent | `docs/testing/accessibility.md` section 3 |
 
 ### 3.6 End-to-end (`web/cypress/e2e/report-flow.cy.ts`)
@@ -179,8 +179,8 @@ Student pages, added in Sprint 4 (`web/cypress/e2e/student-pages.cy.ts`, SCRUM-1
 | FR-06 photo JPG or PNG, at most 5 MB | S-06, S-07, E-05, E-06 |
 | FR-07 unique id and status OPEN | E-03, S-12 |
 | FR-08 own reports and status history | U-07, U-05, E-08 |
-| FR-09 notified on a status change | U-13 (unit only) |
-| FR-10 rate the resolution | U-14 (unit only) |
+| FR-09 notified on a status change | U-13, E-10 |
+| FR-10 rate the resolution | U-14, E-11 |
 | FR-11 route by category and location only | S-09, U-08 |
 | FR-12 routing by position (SCRUM-158: Hostel and Others to the SSO, Academic Block to the department HoD) | S-08, I-01 (routing-rules) |
 | FR-13 SLA window per category | U-09, P-02, P-08, P-09 |
@@ -215,7 +215,7 @@ Student pages, added in Sprint 4 (`web/cypress/e2e/student-pages.cy.ts`, SCRUM-1
 |---|---|
 | FR-24 staff represented by their supervisor (Could) | Not built |
 | NFR-01 submit with a photo in under two minutes | Measured by the pilot usability sessions, not by an automated test |
-| NFR-07 installable PWA | The PWA manifest and service worker (SCRUM-98) are not merged, so there is nothing to test |
+| NFR-07 installable PWA | No automated test. Checked by hand in Chrome DevTools after SCRUM-98 was merged (section 5.7) |
 | NFR-09 hexagonal template, own database, gRPC only | Checked in code review, not by a test |
 | NFR-11 free tools only | A project rule, not testable |
 
@@ -230,25 +230,25 @@ Student pages, added in Sprint 4 (`web/cypress/e2e/student-pages.cy.ts`, SCRUM-1
 | routing-rules domain, application | 100.0%, 100.0% |
 | routing-engine domain, application | 100.0%, 100.0% |
 | sla-policy domain, application | 100.0%, 100.0% |
-| sla-tracking domain, application | 100.0%, 98.2% |
+| sla-tracking domain, application | 100.0%, 98.1% (98.2% in Sprint 3) |
 | status-lifecycle domain, application | 100.0%, 100.0% |
 
-10 of 10 at or above the 70% target (NFR-10). The same gate runs in CI on every pull request (`docs/evidence/sonam-choki/sprint3/coverage-gate.txt`). Every other service's `domain` and `application` package is at 82.7% or more (lowest: identity application).
+10 of 10 at or above the 70% target (NFR-10). Run again on 2 December 2026 with the same result except sla-tracking application at 98.1% (`docs/evidence/sonam-zangmo/sprint4/coverage-gate-2dec.txt`); why it moved by 0.1 was not checked. The same gate runs in CI on every pull request (`docs/evidence/sonam-choki/sprint3/coverage-gate.txt`). Every other service's `domain` and `application` package is at 82.7% or more (lowest: identity application).
 
 ### 5.2 Number of tests
 
 | Kind | Count | Result | Evidence |
 |---|---|---|---|
-| Go unit test functions (subtests not counted) | 677 | 140 packages pass, 0 fail | `all-tests.txt` |
+| Go unit test functions (subtests not counted) | 810 (677 at the end of Sprint 3) | 146 packages pass, 0 fail, 2 Dec | `docs/evidence/sonam-zangmo/sprint4/all-tests-2dec.txt` |
 | Go integration test functions (tag `integration`) | 19 | Pass in CI | `docs/evidence/gayley/sprint3/integration-all.txt`, `integration-ci.png` |
-| Specification-based (`tests/spec`) | 15 | Pass | `all-tests.txt` |
+| Specification-based (`tests/spec`) | 18 (135 cases with subtests) | Pass, 2 Dec | `docs/evidence/sonam-zangmo/sprint4/spec-tests-2dec.txt` |
 | Property-based (`tests/property`) | 9 properties x 100 cases | Pass, no counter-example | `docs/evidence/nyendrak/sprint3/gopter.txt` |
 | Saga (`tests/saga`) | 5 | Pass | `all-tests.txt` |
-| Web unit (Vitest) | 173 (47 mid Sprint 3, 112 at its end) | 173 of 173 pass, 20 Nov | `docs/evidence/gayley/sprint4/web-tests-sprint4.txt` |
+| Web unit (Vitest) | 215 (47 mid Sprint 3, 112 at its end, 173 at the end of Sprint 4) | 215 of 215 pass, 1 Dec | `docs/evidence/gayley/sprint4/web-tests-final.txt`; PR #149 changed 4 of them, same count (`docs/evidence/sonam-choki/sprint4/staff-details-tests.txt`) |
 | End-to-end (Cypress) | 26: report flow 8, accessibility 15, student pages 3 | 26 of 26 pass, 18 Nov | `docs/evidence/nyendrak/sprint4/scrum-152-tests.txt` |
 | BDD scenarios (Gherkin) | 14 | Not executed; each mapped to unit tests | `tests/bdd/README.md` |
 
-The test functions were counted with `go test -list '.*' ./...` (677) and with `-tags=integration` (696).
+The test functions were counted with `go test -list '.*' ./...` (810) and with `-tags=integration` (829), on 2 December 2026. At the end of Sprint 3 the same commands gave 677 and 696.
 
 ### 5.3 SonarQube (scan of 6 Nov 2026, `docs/testing/sonarqube.md`)
 
@@ -296,7 +296,7 @@ Lighthouse 12 and later has no PWA category, so the PWA install check was done i
 
 ## 6. Defect log
 
-Defects found in Sprints 2 and 3.
+Defects found in Sprints 2 to 4 and at the end of the project.
 
 | # | Defect | How it was found | Fixed by | Card |
 |---|---|---|---|---|
@@ -316,12 +316,18 @@ Defects found in Sprints 2 and 3.
 | D-14 | The first location-taxonomy slice was not test-first | Review | Sonam Choki: reverted and redone | issue I9 |
 | D-15 | The photo error message on the report form has no `role="alert"`, so a screen reader does not read it out (the other form errors are read) | Code check during the accessibility tests (axe-core does not flag it) | Fixed, Nyendrak: the photo error has `role="alert"`, tests first (SCRUM-152, commit a4f2213, 18 Nov) | SCRUM-35, SCRUM-110, SCRUM-152 |
 | D-16 | On the new design, the home tile link was named "Report an issue" but also showed its hint, so its name did not contain all its visible text (axe `label-content-name-mismatch`, serious; voice-control users say what they see) | The accessibility test re-run on the new design | Gayley: only the title is the link, the hint is its description | SCRUM-110 |
+| D-17 | The staff Details tab did not load a report: the page read `GET /reports/{id}` as `{ report }`, but the gateway sends the report itself. The unit test stub had the same wrong shape, so the tests passed | On the cluster, 1 Dec 2026 | Sonam Choki: test stubs corrected first (4 tests fail), then the page (29 of 29 pass), PR #149 | none |
+| D-18 | An event reader stops for good after one Redis read error (for example an i/o timeout): `pkg/eventbus` `Redis.Subscribe` returns the error, the service logs the error and keeps running without reading that stream until it is restarted. None of the 7 services that read events retries (routing-engine, status-lifecycle, reassignment, sla-tracking, notification, report-history, analytics) | Code review, 2 Dec 2026 | **Open**, future work: retry the read with a back-off instead of returning. `TestRedisSubscribeFailsWhenRedisIsDown` checks only that the reader stops | none |
 
 ## 7. Known gaps and risks
 
 | Gap | Effect | Plan |
 |---|---|---|
-| No screen reader pass, and Lighthouse only on `/login` | A problem axe-core cannot see (like D-15, since fixed) could be missed | NVDA pass and Lighthouse on the signed-in pages, Sprint 4 |
+| No screen reader pass, and Lighthouse only on `/login` and the home page | A problem axe-core cannot see (like D-15, since fixed) could be missed | Not done in Sprint 4. NVDA pass and Lighthouse on the signed-in pages: future work |
+| No exploratory session was run | Problems off the scripted paths may be missed | The charter is ready (`exploratory-charter-sprint3.md`); future work |
+| Pilot tasks 3 (find my report) and 4 (staff set In Progress) were not run | Usability of My reports and the staff view is not measured with users | Both pages exist since Sprint 4; a second pilot is future work |
+| Only statement coverage is measured (Go `-coverprofile`); no branch or condition coverage, and no coverage for the web app | A branch can be untested while its lines are covered | Future work |
+| An event reader does not recover from a Redis read error (D-18) | Events stop being handled until the pod is restarted | Future work |
 | PWA manifest and service worker (closed) | SCRUM-98 was merged in Sprint 4 and checked (section 5.7) | Done |
 | The Cypress story covers the form, routing to Assigned, My reports, the timeline, notifications and feedback (E-09 to E-11), but not a Category Head changing the status in the same test | The status change is tested in the API and the unit tests, not in one browser test | Future work |
 | BDD scenarios are not executed | They document behaviour; the unit tests check it | godog step definitions, future work |
