@@ -2,7 +2,7 @@
 
 Owner: Gayley Choden (Scrum Master). Draft, updated 26 November 2026 after the demo rehearsal (21 November). Module: SWE303.
 
-Every number below has a source file in the repository, named next to it. Parts marked **Waiting for** need something that does not exist yet (the presentation, whose date is not decided, and the sign-off).
+Every number below has a source file in the repository, named next to it. Parts marked **Waiting for** need something that does not exist yet (the presentations: WEB303 on 2 December 2026, SWE302 and SWE303 dates not decided yet, and the sign-off).
 
 ## 1. Objectives (charter section 3)
 
@@ -24,7 +24,7 @@ Every number below has a source file in the repository, named next to it. Parts 
 | C1 | 25 services | 20 services: export, holiday-calendar, digest, email-template and user-profile removed; the digest moved to the `digest-dispatcher` function, which sends an in-app digest, not an email (section 2, not built) | Less time (C2). Risk R4: the lowest-priority services are cut first; testing and documentation are never cut | `docs/pm/schedule-evm.md` section 5 |
 | C2 | 8 weeks | 3 five-day sprints, presentation about 9 November | The presentation date moved | `docs/pm/schedule-evm.md` section 5 |
 | C3 | 6 or 7 services per member | 5 services per member, plus one function for two members | An even load | `docs/pm/schedule-evm.md` section 5 |
-| C4 | 3 sprints, presentation about 9 November | A fourth sprint, 11 to 20 November (first planned to end on 17 November), rehearsal on 21 November, presentation not decided yet (tentatively after 26 November) | The module tutors have not set the presentation date; the student pages the pilot found missing were built in Sprint 4 | `docs/pm/evm/week4.md`; `docs/pm/schedule-evm.md` section 5 |
+| C4 | 3 sprints, presentation about 9 November | A fourth sprint, 11 to 20 November (first planned to end on 17 November), rehearsal on 21 November, presentations after 26 November: WEB303 on 2 December 2026, SWE302 and SWE303 not decided yet | The module tutors have not set the presentation date; the student pages the pilot found missing were built in Sprint 4 | `docs/pm/evm/week4.md`; `docs/pm/schedule-evm.md` section 5 |
 
 Holidays and weekends are therefore not counted in SLA windows (the holiday-calendar service was one of the five removed).
 
@@ -65,7 +65,7 @@ Four of these cards were found during the sprint (7 h): SCRUM-154, 155, 156 and 
 - A database adapter for sla-tracking, so its timers survive a restart (until then, the demo rule: no restart of sla-tracking or sla-policy after T minus 90).
 - Staff without an institutional email (R5, FR-24 is a Could), Jaeger tracing, the godog runner for the BDD scenarios.
 - The Argo Rollouts canary for routing-engine (proposal section 4D): only Argo CD was built, and every service, routing-engine included, uses a plain rolling update. `deploy/` has no Rollout.
-- Databases for photo-media and audit-log (MongoDB in the proposal) and Redis for the SLA timers: these three services keep their data in memory. Eight services have a real database (PostgreSQL: identity, authorization, notification, feedback, analytics, routing-rules, category-taxonomy; MongoDB: report-submission). Redis carries the events and the gateway rate limit.
+- Databases for photo-media and audit-log (MongoDB in the proposal) and Redis for the SLA timers: these three services keep their data in memory. Eight services have a real database (PostgreSQL: identity, authorization, notification, feedback, analytics, routing-rules, category-taxonomy; MongoDB: report-submission). Redis carries the events; the gateway rate limit is an in-memory token bucket (Redis counters were planned, not built).
 - The President's list of escalated reports and the overdue trend over time (FR-29): the dashboard shows the escalated count and the resolution rate for this week, this month or all time, but no list; that needs a new gateway route.
 - Defect D-08 (report-submission saves a report before it publishes the event).
 
@@ -117,7 +117,7 @@ Read honestly:
 
 The rehearsal on 21 November ran the demo script end to end with all four members, and its screen recording with voice-over is the fallback: Team Drive, [Final_Project_Group6 > Demo rehearsal recording](https://drive.google.com/drive/folders/1Ik78Q2HMvP5tD6eA-YjEFnx4srbCllLm?usp=drive_link) (team folder: https://drive.google.com/drive/folders/1orsT4XKETlzrTWPo3OBTCUdQNrLUFF3H).
 
-**Waiting for** the final presentation (date not decided) and the tutors' sign-off. The team accepts the delivery when the demo script (`docs/pm/demo-script.md`) runs end to end, or its recorded fallback is shown.
+**Waiting for** the final presentations (WEB303 on 2 December 2026; SWE302 and SWE303 dates not decided) and the tutors' sign-off. The team accepts the delivery when the demo script (`docs/pm/demo-script.md`) runs end to end, or its recorded fallback is shown.
 
 Related documents: [lessons learned](lessons-learned.md), [archive handover](archive-handover.md), sprint reviews in [`docs/sprint-reviews/`](../sprint-reviews/), EVM logs [week1](evm/week1.md), [week2](evm/week2.md), [week3](evm/week3.md), [week4](evm/week4.md).
 

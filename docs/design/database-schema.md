@@ -2,6 +2,18 @@
 
 Card: SCRUM-75. Author: Nyendrak Yoezer Zangmo. Sources: project proposal (section 4, "Data and security"), `docs/pm/requirements.md`, Sprint 1 decisions.
 
+## Built so far (checked 1 December 2026)
+
+This document is the design. Not every service has its database yet:
+
+| Storage | Services |
+|---|---|
+| PostgreSQL (when `DATABASE_URL` is set, as in the cluster) | identity, authorization, notification, feedback, analytics, routing-rules, category-taxonomy |
+| MongoDB | report-submission |
+| In memory (no database adapter yet; data is lost on restart) | report-history, department-directory, location-taxonomy, status-lifecycle, reassignment, internal-notes, photo-media, audit-log, sla-tracking, sla-policy |
+
+Redis carries the events (Redis Streams). The `sla:*` keys for sla-tracking and the gateway's `ratelimit:*` counters below are designed, not built: sla-tracking keeps its timers in memory and the gateway rate limit is an in-memory token bucket. Nine manifests pass a `DATABASE_URL` or `MONGO_URL` that these in-memory services do not read yet. The missing adapters are future work (closure report, section 2).
+
 ## 1. Rules
 
 1. **One database per service.** No service reads or writes another service's database. Services get other data through gRPC calls or by listening to events on Redis Streams.
@@ -111,7 +123,7 @@ Changed in SCRUM-127: the service answers "may this role do this action?", so it
 |---|---|---|---|---|
 | routing_rules | id UUID, category_code TEXT, building TEXT ('' = any), target_position TEXT, priority INTEGER, is_active BOOLEAN, created_at, updated_at | all | id | unique (category_code, building); index on active category_code |
 
-Seeded with the three agreed rules: HOSTEL to DSA, ACADEMIC_BLOCK to DAA, OTHERS to SSO.
+Seeded with the agreed rules since SCRUM-158 (`services/routing-rules/adapters/out/postgres/schema.sql`): HOSTEL and OTHERS to the SSO, each Academic Block department to its HoD (HOD_ARCH, HOD_CIVIL, HOD_CT, HOD_EEE, HOD_MECH, HOD_SH), and ACADEMIC_BLOCK with no department to the DAA. The DSA and DAA otherwise receive only escalated reports. (Before SCRUM-158: HOSTEL to DSA, ACADEMIC_BLOCK to DAA, OTHERS to SSO.)
 
 ### department-directory (`department-directory.sql`)
 

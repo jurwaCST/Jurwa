@@ -1,6 +1,6 @@
 # Final demo: outline, script and fallback
 
-Card: SCRUM-84 (work package 1.8, epic SCRUM-70). Owner: Sonam Zangmo. Presentation: date not decided yet, tentatively after 26 November 2026 (it was about 9 November in the charter, section 7; see change C4 in `schedule-evm.md`).
+Card: SCRUM-84 (work package 1.8, epic SCRUM-70). Owner: Sonam Zangmo. Presentations: WEB303 (live demo) on 2 December 2026; SWE302 and SWE303 dates not decided yet (it was about 9 November in the charter, section 7; see change C4 in `schedule-evm.md`).
 
 The demo shows the full life of one report, in the order a real report lives it, and proves each success criterion of the charter (section 10) on screen. It runs on Sonam Choki's 16 GB laptop with everything from `deploy/k8s`, deployed by Argo CD (`deploy/argocd/application.yaml`). Sonam Zangmo's 8 GB laptop with the small demo set (`deploy/argocd/application-demo.yaml`) is the second machine.
 

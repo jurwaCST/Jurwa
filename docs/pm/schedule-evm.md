@@ -31,19 +31,21 @@ The proposal planned 8 weeks (8 October to 30 November 2026). The charter replac
 | Sprint 1 | 22 to 27 Oct | 1.1, 1.2, 1.3, start of 1.4 and 1.6, 1.7 | Charter, requirements, plans, wireframes, service template, gRPC contracts, k3d cluster, CI, one thin-slice service per owner |
 | Sprint 2 | 28 Oct to 3 Nov | 1.4, 1.5, 1.7 | Core services implemented with unit tests, databases, PWA front end |
 | Sprint 3 | 4 to 10 Nov | 1.4 (serverless), 1.5, 1.6, 1.7 | Serverless functions, full deployment through Argo CD, full test suite, observability |
-| Presentation | not decided, tentatively after 26 Nov (C4) | 1.8 | Final presentation, live demo and closure report |
+| Presentation | WEB303 on 2 Dec; SWE302 and SWE303 not decided yet (C4) | 1.8 | Final presentation, live demo and closure report |
 
 ```mermaid
 gantt
     dateFormat YYYY-MM-DD
-    title Jurwa revised schedule
+    title Jurwa schedule as run (planned presentation about 9 Nov; Sprint 4 added, C4)
     section Sprints
     Sprint 1 (initiation, planning, design, thin slices) :s1, 2026-10-22, 6d
-    Sprint 2 (core services, databases, PWA)            :s2, 2026-10-28, 6d
-    Sprint 3 (serverless, deployment, full tests)       :s3, 2026-11-03, 6d
-    Presentation and closure                            :milestone, 2026-11-09, 0d
+    Sprint 2 (core services, databases, PWA)            :s2, 2026-10-28, 7d
+    Sprint 3 (serverless, deployment, full tests)       :s3, 2026-11-04, 7d
+    Sprint 4 (carried-over work, PWA, rehearsal prep)   :s4, 2026-11-11, 10d
+    Demo rehearsal                                      :milestone, 2026-11-21, 0d
+    WEB303 presentation                                 :milestone, 2026-12-02, 0d
     section Monitoring and control
-    Weekly EVM log (every Tuesday or sprint end)        :2026-10-22, 18d
+    Weekly EVM log (every Tuesday or sprint end)        :2026-10-22, 30d
 ```
 
 ## 3. Remaining effort and Planned Value per sprint
@@ -109,9 +111,9 @@ Check of the proposal's own Week 4 example: CPI = 160 / 188 = 0.851 (0.85), SPI 
 | # | Change | From | To | Reason | Approved |
 |---|---|---|---|---|---|
 | C1 | Services cut | 25 services | 20 services (export, holiday-calendar, digest, email-template and user-profile removed; digest emails handled by the `digest-dispatcher` function) | Less time is available (C2). Risk R4 says the lowest-priority services are cut first; testing and documentation are never cut | Charter, full team |
-| C2 | Schedule compressed | 8 weeks (8 Oct to 30 Nov), presentation 26 to 30 Nov | 3 five-day sprints (22 Oct to 10 Nov), presentation about 9 Nov | Presentation date moved to about 9 Nov. **Team to confirm the exact reason before merge** | Charter, full team |
+| C2 | Schedule compressed | 8 weeks (8 Oct to 30 Nov), presentation 26 to 30 Nov | 3 five-day sprints (22 Oct to 10 Nov), presentation about 9 Nov | From 8 to 21 October no project work was done: all four members were fully loaded with coursework in other modules, so the team could not start (first commit 21 October, Sprint 1 from 22 October). The module tutors then moved the presentation earlier, to about 9 November, which left three five-day sprints. The competing coursework was a known constraint in the charter but was never entered as a risk | Charter, full team |
 | C3 | Work split | 6 or 7 services per member (25 total) | 5 services per member, plus one serverless function for two members | 20 services split evenly, so each member has the same load (about 23 h per sprint) and every member owns part of the critical path | Charter, full team |
-| C4 | Presentation date | about 9 Nov | Not decided yet, tentatively after 26 Nov | The date has not been set by the module tutors; Sprint 4 ran 11 to 20 Nov and the demo rehearsal was on 21 Nov | Full team |
+| C4 | Presentation date | about 9 Nov | WEB303 on 2 Dec; SWE302 and SWE303 not decided yet | The module tutors moved the dates again; Sprint 4 ran 11 to 20 Nov and the demo rehearsal was on 21 Nov | Full team |
 
 ## 6. Current state of Jira (checked 26 Oct 2026)
 
@@ -130,3 +132,8 @@ Actions before the first EVM log (SCRUM-82, Tuesday 27 Oct):
 |---|---|---|
 | 1 | Are the 80 h for WP 1.1 to 1.3 counted as spent before Sprint 1 (BAC for tracking = 280 h), or are they still planned inside Sprint 1 (BAC = 360 h)? This changes PV for Sprint 1. | Scrum Master and Team Lead |
 | 2 | Exact reason for compressing the schedule (C2) | Team Lead |
+
+**Closed at project closure (1 December 2026):**
+
+1. BAC stays **360 h**, the approved proposal baseline. WP 1.1 to 1.3 (80 h) were done inside Sprint 1, not before it (the charter puts them in Sprint 1; the plans were committed on 26 October). So the 280 h time-phased PV for Sprints 1 to 3 left out 80 h of Sprint 1 work, one reason Sprint 1 EV (138 h) was well above its PV (93.3 h). The baseline was never rebaselined (lesson L6). No EVM numbers in the weekly logs change.
+2. The C2 reason is recorded in the change log above (section 5).
