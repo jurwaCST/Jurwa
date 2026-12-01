@@ -8,7 +8,7 @@ Owner: Gayley Choden. For whoever picks up Jurwa after Sprint 4. Updated 26 Nove
 |---|---|
 | Source code | https://github.com/jurwaCST/Jurwa |
 | Final version | Git tag `v1.0.0` and the GitHub Release made from it (the source zip is attached automatically). **Waiting for** the tag, made after the last merge |
-| Jira project | https://jurwa-cst.atlassian.net, project SCRUM. CSV export: **Waiting for** the export, kept in the team's shared drive, not in Git |
+| Jira project | https://jurwa-cst.atlassian.net, project SCRUM. CSV export of all SCRUM issues, exported on 1 December 2026, in the team Drive folder Final_Project_Group6 (https://drive.google.com/drive/folders/1orsT4XKETlzrTWPo3OBTCUdQNrLUFF3H), not in Git |
 | Demo video | Rehearsal of 21 November, screen recording with voice-over (SCRUM-149): Team Drive, Final_Project_Group6 > [Demo rehearsal recording](https://drive.google.com/drive/folders/1Ik78Q2HMvP5tD6eA-YjEFnx4srbCllLm?usp=drive_link). Team folder: https://drive.google.com/drive/folders/1orsT4XKETlzrTWPo3OBTCUdQNrLUFF3H. The rehearsal log is in `docs/pm/demo-script.md` |
 | Project documents | `docs/pm/` (charter, requirements, schedule and EVM, risks, issues, quality plan, demo script, this closure), `docs/sprint-reviews/`, `docs/testing/`, `docs/design/`, `docs/ops/` |
 | Evidence | `docs/evidence/<member>/` |
