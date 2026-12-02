@@ -1,6 +1,6 @@
 # Test plan and test cases (SCRUM-112)
 
-Owner: Gayley Choden (Scrum Master). Version 1.3, 2 December 2026 (1.1 adds the accessibility results; 1.2 adds the Sprint 4 student pages: 26 Cypress tests, 15 axe-core page states and 173 web unit tests; 1.3 recounts the tests after SCRUM-158 to 164 and PR #149, adds D-17 and D-18, and lists what was not run). Module: SWE302.
+Owner: Gayley Choden (Scrum Master). Version 1.3, 2 December 2026 (1.1 adds the accessibility results; 1.2 adds the Sprint 4 student pages: 26 Cypress tests, 15 axe-core page states and 173 web unit tests; 1.3 recounts the tests after SCRUM-158 to 164 and PR #149, adds D-17 and D-18 (D-18 fixed the same day), and lists what was not run). Module: SWE302.
 
 Every number here comes from a file in `docs/evidence/`. Where a test was not run, this plan says so. The quality objectives and rules behind it are in `docs/pm/quality-plan.md`; the requirement ids are in `docs/pm/requirements.md`.
 
@@ -317,7 +317,7 @@ Defects found in Sprints 2 to 4 and at the end of the project.
 | D-15 | The photo error message on the report form has no `role="alert"`, so a screen reader does not read it out (the other form errors are read) | Code check during the accessibility tests (axe-core does not flag it) | Fixed, Nyendrak: the photo error has `role="alert"`, tests first (SCRUM-152, commit a4f2213, 18 Nov) | SCRUM-35, SCRUM-110, SCRUM-152 |
 | D-16 | On the new design, the home tile link was named "Report an issue" but also showed its hint, so its name did not contain all its visible text (axe `label-content-name-mismatch`, serious; voice-control users say what they see) | The accessibility test re-run on the new design | Gayley: only the title is the link, the hint is its description | SCRUM-110 |
 | D-17 | The staff Details tab did not load a report: the page read `GET /reports/{id}` as `{ report }`, but the gateway sends the report itself. The unit test stub had the same wrong shape, so the tests passed | On the cluster, 1 Dec 2026 | Sonam Choki: test stubs corrected first (4 tests fail), then the page (29 of 29 pass), PR #149 | none |
-| D-18 | An event reader stops for good after one Redis read error (for example an i/o timeout): `pkg/eventbus` `Redis.Subscribe` returns the error, the service logs the error and keeps running without reading that stream until it is restarted. None of the 7 services that read events retries (routing-engine, status-lifecycle, reassignment, sla-tracking, notification, report-history, analytics) | Code review, 2 Dec 2026 | **Open**, future work: retry the read with a back-off instead of returning. `TestRedisSubscribeFailsWhenRedisIsDown` checks only that the reader stops | none |
+| D-18 | An event reader stops for good after one Redis read error (for example an i/o timeout): `pkg/eventbus` `Redis.Subscribe` returns the error, the service logs the error and keeps running without reading that stream until it is restarted. None of the 7 services that read events retries (routing-engine, status-lifecycle, reassignment, sla-tracking, notification, report-history, analytics) | Code review, 2 Dec 2026 | Sonam Zangmo, 2 Dec, branch `fix-d18-event-reader`: two tests first (`TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly`, `TestRedisSubscribeKeepsReadingAfterRedisComesBack`, both fail on the old code), then `Subscribe` logs the error, waits 200 ms (doubling up to 10 s) and reads again. Fixes all 7 services in one place. 146 packages pass; 811 Go test functions (830 with integration). Evidence `docs/evidence/sonam-zangmo/sprint4/d18-*.txt` on that branch | none |
 
 ## 7. Known gaps and risks
 
@@ -327,7 +327,6 @@ Defects found in Sprints 2 to 4 and at the end of the project.
 | No exploratory session was run | Problems off the scripted paths may be missed | The charter is ready (`exploratory-charter-sprint3.md`); future work |
 | Pilot tasks 3 (find my report) and 4 (staff set In Progress) were not run | Usability of My reports and the staff view is not measured with users | Both pages exist since Sprint 4; a second pilot is future work |
 | Only statement coverage is measured (Go `-coverprofile`); no branch or condition coverage, and no coverage for the web app | A branch can be untested while its lines are covered | Future work |
-| An event reader does not recover from a Redis read error (D-18) | Events stop being handled until the pod is restarted | Future work |
 | PWA manifest and service worker (closed) | SCRUM-98 was merged in Sprint 4 and checked (section 5.7) | Done |
 | The Cypress story covers the form, routing to Assigned, My reports, the timeline, notifications and feedback (E-09 to E-11), but not a Category Head changing the status in the same test | The status change is tested in the API and the unit tests, not in one browser test | Future work |
 | BDD scenarios are not executed | They document behaviour; the unit tests check it | godog step definitions, future work |
