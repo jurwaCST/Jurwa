@@ -20,6 +20,10 @@ type Redis struct {
 	Block time.Duration
 	// RetryDelay is the pause between two attempts of a failing handler.
 	RetryDelay time.Duration
+	// ReconnectDelay is the first pause after a Redis error before Subscribe
+	// tries again; it doubles after each error up to MaxReconnectDelay.
+	ReconnectDelay    time.Duration
+	MaxReconnectDelay time.Duration
 }
 
 // NewRedis connects to Redis, for example "redis://:PASSWORD@localhost:6379/0".

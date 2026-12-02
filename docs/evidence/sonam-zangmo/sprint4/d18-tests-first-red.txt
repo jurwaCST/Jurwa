@@ -1,0 +1,16 @@
+=== RUN   TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly
+redis: 2026/12/02 12:06:35 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64429: connect: connection refused
+redis: 2026/12/02 12:06:35 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64429: connect: connection refused
+redis: 2026/12/02 12:06:36 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64429: connect: connection refused
+redis: 2026/12/02 12:06:36 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64429: connect: connection refused
+    redis_test.go:52: Subscribe returned while Redis was down (err=dial tcp 127.0.0.1:64429: connect: connection refused); it must keep trying
+--- FAIL: TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly (2.09s)
+=== RUN   TestRedisSubscribeKeepsReadingAfterRedisComesBack
+    redis_test.go:86: 
+        	Error Trace:	/Users/sonamzangmo/Downloads/Jurwa/pkg/eventbus/redis_test.go:86
+        	Error:      	Condition never satisfied
+        	Test:       	TestRedisSubscribeKeepsReadingAfterRedisComesBack
+--- FAIL: TestRedisSubscribeKeepsReadingAfterRedisComesBack (10.26s)
+FAIL
+FAIL	github.com/jurwaCST/Jurwa/pkg/eventbus	12.795s
+FAIL

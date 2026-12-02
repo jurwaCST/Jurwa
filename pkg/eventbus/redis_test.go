@@ -33,14 +33,57 @@ func TestNewRedisRejectsBadURL(t *testing.T) {
 	assert.Error(t, err)
 }
 
-func TestRedisSubscribeFailsWhenRedisIsDown(t *testing.T) {
+// D-18: a Redis error must not stop the event reader for good. Subscribe waits
+// and tries again until ctx is cancelled, then returns nil.
+func TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly(t *testing.T) {
 	server := miniredis.RunT(t)
 	bus, err := eventbus.NewRedis("redis://" + server.Addr() + "/0")
 	require.NoError(t, err)
+	bus.ReconnectDelay = 10 * time.Millisecond
+	bus.MaxReconnectDelay = 20 * time.Millisecond
 	server.Close()
 
-	err = bus.Subscribe(context.Background(), "s", "g", "c", func(context.Context, []byte) error { return nil })
-	assert.Error(t, err)
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan error, 1)
+	go func() { done <- bus.Subscribe(ctx, "s", "g", "c", func(context.Context, []byte) error { return nil }) }()
+
+	select {
+	case err := <-done:
+		t.Fatalf("Subscribe returned while Redis was down (err=%v); it must keep trying", err)
+	case <-time.After(3 * time.Second): // longer than go-redis own retries
+	}
+
+	cancel()
+	select {
+	case err := <-done:
+		assert.NoError(t, err)
+	case <-time.After(2 * time.Second):
+		t.Fatal("Subscribe did not stop after ctx was cancelled")
+	}
+}
+
+// D-18: after Redis comes back, the same reader carries on with new events.
+func TestRedisSubscribeKeepsReadingAfterRedisComesBack(t *testing.T) {
+	server := miniredis.RunT(t)
+	bus, err := eventbus.NewRedis("redis://" + server.Addr() + "/0")
+	require.NoError(t, err)
+	bus.Block = 50 * time.Millisecond
+	bus.ReconnectDelay = 10 * time.Millisecond
+	bus.MaxReconnectDelay = 50 * time.Millisecond
+	ctx := context.Background()
+	stream := streamName(t)
+
+	got := newCollector()
+	subscribe(t, bus, stream, "history", "c1", got.handle)
+	require.NoError(t, bus.Publish(ctx, stream, statusChanged("evt-1", "rep-1")))
+	require.Eventually(t, func() bool { return got.count() == 1 }, 5*time.Second, 20*time.Millisecond)
+
+	server.Close()
+	time.Sleep(200 * time.Millisecond) // the reader hits errors while Redis is down
+	require.NoError(t, server.Restart())
+
+	require.NoError(t, bus.Publish(ctx, stream, statusChanged("evt-2", "rep-1")))
+	require.Eventually(t, func() bool { return got.count() == 2 }, 5*time.Second, 20*time.Millisecond)
 }
 
 func TestRedisEntryWithoutPayloadGoesToDeadStream(t *testing.T) {
