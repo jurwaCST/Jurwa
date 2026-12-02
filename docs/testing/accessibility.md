@@ -80,6 +80,41 @@ Done by hand on 8 November 2026 in the browser, signed in as a new student, `/re
 
 **Not done.** No NVDA or phone screen reader pass was run, in Sprint 3 or Sprint 4. It is future work.
 
+### 4.1 Session sheet (VoiceOver on macOS), to fill in
+
+NVDA needs Windows, so the pass uses VoiceOver, the screen reader built into macOS, with Safari. About 30 minutes, on the local stack or the cluster. Write only what happened; leave a row empty if it was not tried.
+
+How: Cmd+F5 turns VoiceOver on and off. VO means Control+Option. VO+Right arrow reads the next item, Tab moves to the next control, VO+U opens the rotor (lists of headings, links and form controls). Close your eyes or look away from the screen for each check.
+
+| Date | Tester | Build (commit or URL) | macOS and Safari versions |
+|---|---|---|---|
+| | | | |
+
+| # | Page | Check | Result (Pass / Fail + what was heard) |
+|---|---|---|---|
+| S1 | `/login` | Each field is read with its name ("Email", "Password") | |
+| S2 | `/login` | A wrong password: the error is read out without moving to it | |
+| S3 | `/` home (student) | The rotor's headings list shows the page structure; each tile link is read by its title | |
+| S4 | `/report/new` | Category, Building, Wing, Area, Description, Photo and Send report are each read with a name | |
+| S5 | `/report/new` | Send with empty fields: the error messages are read out | |
+| S6 | `/report/new` | A photo over 5 MB: "larger than 5 MB" is read out (D-15 fix) | |
+| S7 | `/report/new` | A sent report: the confirmation is read out | |
+| S8 | `/reports` and `/reports/{id}` | Each report's category and status are read; the timeline is read oldest first | |
+| S9 | `/notifications` | Each notification is read, and unread ones can be told apart | |
+| S10 | `/staff` (SSO) | The report list is read with its column names; the status control has a name | |
+
+Problems found become defects (`test-plan.md` section 6, next id D-19).
+
+### 4.2 Lighthouse on the signed-in pages, to fill in
+
+Chrome, signed in, DevTools > Lighthouse > Accessibility only > Analyze page load. About 5 minutes. Save each report (the three-dot menu > Save as HTML) to `docs/evidence/<name>/sprint4/`.
+
+| Page | Signed in as | Accessibility score | Evidence |
+|---|---|---|---|
+| `/report/new` | a student | | |
+| `/reports` | a student | | |
+| `/staff` | SSO | | |
+
 Found in the code instead: the photo error (for example "larger than 5 MB") is a plain `<p className="error">` in `web/src/pages/ReportForm.tsx`, while the form's other errors have `role="alert"`. A screen reader reads the other errors as they appear, but not the photo error. axe-core does not flag this, because the message is still visible. Sent to the page's owner, Nyendrak (SCRUM-35): add `role="alert"` to that line. **Fixed** in SCRUM-152 (test first `a4f2213`, fix `cc3845b`, 18 Nov 2026); defect D-15 in `test-plan.md`.
 
 ## 5. Open
@@ -88,8 +123,8 @@ Found in the code instead: the photo error (for example "larger than 5 MB") is a
 |---|---|
 | `role="alert"` on the photo error message | Done, SCRUM-152 (D-15) |
 | PWA installability check | Done by hand, SCRUM-98 (section 2) |
-| Screen reader pass (NVDA) | Not done; future work |
-| Lighthouse on the signed-in pages | Not done; future work |
+| Screen reader pass | Not done; VoiceOver session sheet ready (section 4.1) |
+| Lighthouse on the signed-in pages | Not done; sheet ready (section 4.2) |
 
 ## Run it
 

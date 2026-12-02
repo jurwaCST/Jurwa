@@ -11,7 +11,7 @@ Tester: Gayley Choden. Card: SCRUM-112. Method: one member explores the running 
 | Mission | Explore the student's report flow and the Category Head's view to find behaviour that the scripted tests miss: confusing messages, wrong roles, lost data, odd inputs |
 | Build | `main` at the commit written below, started with `web/cypress/start-stack.sh` and `npm run dev` (all services in memory) |
 | Time box | 45 minutes |
-| Accounts | A new student registered during the session; the demo accounts from the identity seed (`dsa.demo`, `staff.demo`, `president.demo`, `admin.demo`) |
+| Accounts | A new student registered during the session; the position accounts from the identity seed since SCRUM-158 (for example `sso.cst@rub.edu.bt`, `daa.cst@rub.edu.bt`, `president.cst@rub.edu.bt`, `admin.cst@rub.edu.bt`). The password comes from the team, never written here |
 | Out of scope | Load and accessibility (they have their own tests); the Kubernetes cluster |
 
 ## Areas and ideas to try
@@ -21,7 +21,7 @@ Tester: Gayley Choden. Card: SCRUM-112. Method: one member explores the running 
 | Sign in and register | Upper-case email, spaces around the email, a very long name, signing in twice in two tabs, signing out and pressing Back |
 | Report form | Exactly 500 and 501 characters, Dzongkha text, emoji, only spaces, pasting text, a 4.9 MB and a 5.1 MB photo, a GIF renamed to `.png`, removing the photo after choosing it, pressing Submit twice quickly |
 | Roles | Opening `/report/new` as staff, a Category Head page as a student, the dashboard as a student, a report id of another student typed in the address bar |
-| Category Head | The assigned list after a new Hostel report, changing the status out of order, two heads changing the same report (409) |
+| Category Head | The SSO's list after a new Hostel report, the SSO handing a report to a councillor, changing the status out of order, two heads changing the same report (409) |
 | Errors | Stopping one service (for example photo-media) while the form is open, then submitting; slow network in the browser's developer tools |
 | Phone | The app at phone width in the browser's device mode: can every field be reached and read |
 
