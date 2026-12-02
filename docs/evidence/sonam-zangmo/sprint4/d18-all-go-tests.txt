@@ -1,3 +1,6 @@
+All Go tests on branch fix-d18-event-reader, 2 December 2026
+$ go test ./...   (exit 0)
+
 ok  	github.com/jurwaCST/Jurwa/functions/digest-dispatcher	(cached)
 ok  	github.com/jurwaCST/Jurwa/functions/digest-dispatcher/clients	(cached)
 ok  	github.com/jurwaCST/Jurwa/functions/digest-dispatcher/dispatcher	(cached)
@@ -144,3 +147,8 @@ ok  	github.com/jurwaCST/Jurwa/services/status-lifecycle/domain	(cached)
 ok  	github.com/jurwaCST/Jurwa/tests/property	(cached)
 ok  	github.com/jurwaCST/Jurwa/tests/saga	(cached)
 ok  	github.com/jurwaCST/Jurwa/tests/spec	(cached)
+
+$ go test -list '.*' ./... | grep -c '^Test'
+811
+$ go test -tags=integration -list '.*' ./... | grep -c '^Test'
+830
