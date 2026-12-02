@@ -26,7 +26,7 @@ Every number below has a source file in the repository, named next to it. Parts 
 | C3 | 6 or 7 services per member | 5 services per member, plus one function for two members | An even load | `docs/pm/schedule-evm.md` section 5 |
 | C4 | 3 sprints, presentation about 9 November | A fourth sprint, 11 to 20 November (first planned to end on 17 November), rehearsal on 21 November, presentations after 26 November: WEB303 on 2 December 2026, SWE302 and SWE303 not decided yet | The module tutors have not set the presentation date; the student pages the pilot found missing were built in Sprint 4 | `docs/pm/evm/week4.md`; `docs/pm/schedule-evm.md` section 5 |
 
-Holidays and weekends are therefore not counted in SLA windows (the holiday-calendar service was one of the five removed).
+SLA windows therefore count calendar hours, weekends and holidays included: a report sent on Friday evening can escalate over the weekend (the holiday-calendar service was one of the five removed).
 
 **Added in Sprint 3 beyond the plan:** a student sign-up page (SCRUM-138), the campus design with CST photos, and shared web components for the remaining pages (SCRUM-141). The President dashboard (SCRUM-99, a Stretch card) was built and merged. The staff view (SCRUM-36) and the admin dashboard (SCRUM-37) were merged on the last day.
 

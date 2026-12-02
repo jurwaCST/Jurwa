@@ -31,4 +31,4 @@ Status names and rules are the ones agreed for the project: statuses `OPEN`, `AS
 
 ## Step definitions
 
-The scenarios are not executed yet. In Sprint 3 the `godog` library (Cucumber for Go) will run them: each Given, When and Then line is matched to a Go function that calls the domain packages, starting with the form and routing scenarios.
+The scenarios are not executed as Gherkin: no step definitions were written. Each scenario is checked by the unit and spec tests in the table above, which run in CI. Running the feature file itself with the `godog` library (Cucumber for Go), where each Given, When and Then line is matched to a Go function that calls the domain packages, was planned for Sprint 3 and is future work.
