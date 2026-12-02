@@ -1,0 +1,14 @@
+=== RUN   TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly
+redis: 2026/12/02 12:10:05 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+redis: 2026/12/02 12:10:06 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+redis: 2026/12/02 12:10:06 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+redis: 2026/12/02 12:10:07 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+2026/12/02 12:10:07 WARN eventbus: redis error, reading again after a pause stream=s group=g error="dial tcp 127.0.0.1:64966: connect: connection refused" wait=10ms
+redis: 2026/12/02 12:10:07 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+--- PASS: TestRedisSubscribeWaitsWhileRedisIsDownAndStopsCleanly (3.00s)
+=== RUN   TestRedisSubscribeKeepsReadingAfterRedisComesBack
+2026/12/02 12:10:08 WARN eventbus: redis error, reading again after a pause stream=test:TestRedisSubscribeKeepsReadingAfterRedisComesBack:1796191808277746000 group=history error="LOADING Redis is loading the dataset in memory" wait=10ms
+redis: 2026/12/02 12:10:08 pool.go:422: redis: connection pool: failed to dial after 5 attempts: dial tcp 127.0.0.1:64966: connect: connection refused
+--- PASS: TestRedisSubscribeKeepsReadingAfterRedisComesBack (0.28s)
+PASS
+ok  	github.com/jurwaCST/Jurwa/pkg/eventbus	4.673s

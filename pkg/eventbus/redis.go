@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log/slog"
 	"strings"
 	"time"
 
@@ -32,7 +33,10 @@ func NewRedis(url string) (*Redis, error) {
 	if err != nil {
 		return nil, fmt.Errorf("eventbus: bad REDIS_URL: %w", err)
 	}
-	return &Redis{client: redis.NewClient(opts), Block: 2 * time.Second, RetryDelay: 100 * time.Millisecond}, nil
+	return &Redis{
+		client: redis.NewClient(opts), Block: 2 * time.Second, RetryDelay: 100 * time.Millisecond,
+		ReconnectDelay: 200 * time.Millisecond, MaxReconnectDelay: 10 * time.Second,
+	}, nil
 }
 
 // Ping checks that Redis answers.
@@ -60,10 +64,41 @@ func (r *Redis) Publish(ctx context.Context, stream string, msg proto.Message) e
 // Subscribe creates the group if needed (starting at the first entry, so events
 // published before a service starts are not lost), first finishes this consumer's
 // unacknowledged messages, then reads new ones until ctx is cancelled.
+//
+// A Redis error does not stop it (D-18): it logs the error, waits
+// ReconnectDelay (doubling up to MaxReconnectDelay) and starts again, first
+// re-reading this consumer's unacknowledged messages. It returns nil when ctx
+// is cancelled.
 func (r *Redis) Subscribe(ctx context.Context, stream, group, consumer string, h Handler) error {
+	wait := r.ReconnectDelay
+	for {
+		err := r.read(ctx, stream, group, consumer, h, func() { wait = r.ReconnectDelay })
+		if ctx.Err() != nil {
+			return nil
+		}
+		if wait <= 0 {
+			wait = 100 * time.Millisecond
+		}
+		slog.Warn("eventbus: redis error, reading again after a pause",
+			"stream", stream, "group", group, "error", err, "wait", wait.String())
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-time.After(wait):
+		}
+		if wait *= 2; r.MaxReconnectDelay > 0 && wait > r.MaxReconnectDelay {
+			wait = r.MaxReconnectDelay
+		}
+	}
+}
+
+// read runs one connection's worth of Subscribe and returns the first Redis
+// error. It calls readOK after every successful read, so the pause after the
+// next error starts small again.
+func (r *Redis) read(ctx context.Context, stream, group, consumer string, h Handler, readOK func()) error {
 	err := r.client.XGroupCreateMkStream(ctx, stream, group, "0").Err()
 	if err != nil && !strings.HasPrefix(err.Error(), "BUSYGROUP") {
-		return stopped(ctx, err)
+		return err
 	}
 
 	// "0" returns messages delivered to this consumer before but never acked
@@ -74,11 +109,13 @@ func (r *Redis) Subscribe(ctx context.Context, stream, group, consumer string, h
 			Group: group, Consumer: consumer, Streams: []string{stream, start}, Count: 10, Block: r.Block,
 		}).Result()
 		if errors.Is(err, redis.Nil) {
+			readOK()
 			continue
 		}
 		if err != nil {
-			return stopped(ctx, err)
+			return err
 		}
+		readOK()
 		msgs := res[0].Messages
 		if start == "0" && len(msgs) == 0 {
 			start = ">"
@@ -86,7 +123,7 @@ func (r *Redis) Subscribe(ctx context.Context, stream, group, consumer string, h
 		}
 		for _, m := range msgs {
 			if err := r.handle(ctx, stream, group, m, h); err != nil {
-				return stopped(ctx, err)
+				return err
 			}
 		}
 	}
@@ -130,12 +167,4 @@ func (r *Redis) Rewind(ctx context.Context, stream, group string) error {
 		return err
 	}
 	return r.client.XGroupDestroy(ctx, stream, group).Err()
-}
-
-// stopped turns an error caused by cancelling ctx into a clean stop.
-func stopped(ctx context.Context, err error) error {
-	if ctx.Err() != nil {
-		return nil
-	}
-	return err
 }
