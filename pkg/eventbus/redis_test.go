@@ -78,9 +78,10 @@ func TestRedisSubscribeKeepsReadingAfterRedisComesBack(t *testing.T) {
 	require.NoError(t, bus.Publish(ctx, stream, statusChanged("evt-1", "rep-1")))
 	require.Eventually(t, func() bool { return got.count() == 1 }, 5*time.Second, 20*time.Millisecond)
 
-	server.Close()
-	time.Sleep(200 * time.Millisecond) // the reader hits errors while Redis is down
-	require.NoError(t, server.Restart())
+	// Every Redis command now fails, as during a Redis restart.
+	server.SetError("LOADING Redis is loading the dataset in memory")
+	time.Sleep(200 * time.Millisecond) // the reader hits several errors
+	server.SetError("")
 
 	require.NoError(t, bus.Publish(ctx, stream, statusChanged("evt-2", "rep-1")))
 	require.Eventually(t, func() bool { return got.count() == 2 }, 5*time.Second, 20*time.Millisecond)
